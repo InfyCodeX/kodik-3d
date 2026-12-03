@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="420" viewBox="0 0 640 420">
+  <defs>
+    <linearGradient id="canvas" x2="0" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#f8f6fb"/><stop offset="1" stop-color="#eee6f8"/></linearGradient>
+    <linearGradient id="top" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#dec8f7"/><stop offset="1" stop-color="#9a68d3"/></linearGradient>
+    <pattern id="grid" width="27" height="27" patternUnits="userSpaceOnUse" patternTransform="matrix(1 -.45 1 .45 -61 264)"><path d="M27 0H0V27" fill="none" stroke="#cfc3dd" stroke-width=".8"/></pattern>
+    <clipPath id="crop"><path d="M25 242 322 109 616 242 320 388Z"/></clipPath>
+    <mask id="cut"><path fill="white" d="M108 195 343 96 521 173 284 275Z"/><ellipse cx="318" cy="181" rx="49" ry="22" fill="black"/></mask>
+  </defs>
+  <path fill="url(#canvas)" d="M0 0h640v420H0z"/>
+  <path d="M25 242 322 109 616 242 320 388Z" fill="#ede6f5" stroke="#d7cbdf"/>
+  <path d="M0 84h640v336H0Z" fill="url(#grid)" clip-path="url(#crop)"/>
+  <path d="M125 267 338 170 539 253 326 358Z" fill="#502886" opacity=".14"/>
+  <path d="M108 195v56l176 80v-57Z" fill="#985bc9" stroke="#794aaa" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M284 275v56l237-102v-56Z" fill="#6d38ae" stroke="#62359a" stroke-width="2" stroke-linejoin="round"/>
+  <ellipse cx="318" cy="181" rx="49" ry="22" fill="#4a286c"/>
+  <path d="M274 186q44-25 88 0c-6 10-23 17-44 17s-38-7-44-17Z" fill="#6b42a2"/>
+  <path d="m108 195 235-99 178 77-237 102Z" fill="url(#top)" mask="url(#cut)"/>
+  <path d="m108 195 235-99 178 77-237 102Z" fill="none" stroke="#8d62b3" stroke-width="2" stroke-linejoin="round"/>
+  <ellipse cx="318" cy="181" rx="49" ry="22" fill="none" stroke="#723dab" stroke-width="2"/>
+  <path d="M317 104v42m-27-39h54" stroke="#ab770b" stroke-width="1.5" stroke-dasharray="5 6"/>
+  <ellipse cx="318" cy="91" rx="37" ry="16" fill="#f0b840" fill-opacity=".72"/>
+  <path d="M281 91v16c0 9 16 16 37 16s37-7 37-16V91" fill="#f0b840" fill-opacity=".25" stroke="#bc8a25" stroke-width="1.5" stroke-dasharray="4 4"/>
+  <ellipse cx="318" cy="91" rx="37" ry="16" fill="none" stroke="#bc8a25" stroke-width="1.5"/>
+  <path d="m292 353 222-99m-218 90-4 9 13 3m196-105 13 3-4 9" fill="none" stroke="#6b518a" stroke-width="1.4"/>
+  <text x="408" y="314" fill="#583a77" font-family="system-ui,sans-serif" font-size="15" font-weight="650">60 мм</text>
+</svg>
