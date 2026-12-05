@@ -42,3 +42,26 @@ h2{font-size:1.9rem;letter-spacing:-.035em;margin-bottom:23px}
 @media(max-width:850px){.hero{grid-template-columns:1fr;padding-block:44px 45px}.hero-image{max-width:630px}.hero-copy{max-width:600px}}
 @media(max-width:580px){.wrap{width:calc(100% - 32px)}.header-inner{min-height:63px}.nav-feature{display:none}.brand{gap:6px}.brand img{width:37px;height:37px}.hero-image figcaption{padding:10px;font-size:.77rem}.feature-grid{grid-template-columns:1fr}.actions{gap:7px}.actions .button{padding-inline:10px}.hero-image{border-radius:18px}h1{font-size:2.5rem}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+
+.site-header{position:sticky;top:0;z-index:3;background:#fff;border-color:#e8e2ed}
+@supports (backdrop-filter:blur(12px)){.site-header{background:rgb(255 255 255 / 88%);backdrop-filter:blur(12px)}}
+.brand img{border:1px solid #decfee;background:#f4edf9;border-radius:13px;padding:4px}
+.hero{position:relative;isolation:isolate;padding-block:clamp(45px,7vw,98px);min-height:515px}
+.hero::before{
+  content:"";position:absolute;inset:18px -22px;z-index:-1;pointer-events:none;border-radius:33px;
+  background:radial-gradient(ellipse at 73% 38%,#efe0fa,transparent 65%),
+    radial-gradient(ellipse at 8% 92%,#f5ecd9,transparent 47%),linear-gradient(120deg,#fdfaff,#f7f3fb)
+}
+.category{display:inline-flex;align-items:center;gap:8px;padding:6px 10px;border:1px solid #e2d3f1;border-radius:8px;background:#faf6fe}
+.category::before{content:"";width:8px;height:8px;border-radius:3px;background:#703ac1}
+.hero-image{border-radius:22px;border-color:#dfd1ef;box-shadow:0 24px 58px #37215422}
+.hero-image figcaption{padding:16px 19px;gap:8px;background:#fff}
+.hero-image figcaption span+span{background:#f5edf9;padding:3px 8px;border-radius:7px}
+.feature{border-color:#e6dfec;box-shadow:0 6px 18px #2f1b4210}
+.poster{height:clamp(108px,12vw,158px)}
+.features{padding-block:30px 60px;scroll-margin-top:70px}
+.button{transition:background .16s ease,box-shadow .16s ease,transform .16s ease}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){.button:hover{transform:translateY(-1px)}}
+@media(max-width:850px){.hero{min-height:0}.hero::before{inset:12px -11px}}
+@media(max-width:580px){.hero{padding-block:35px 33px;gap:23px}.hero::before{border-radius:24px;inset:7px -7px}.hero-image figcaption{padding:10px}.features{padding-top:25px}}
+@media(prefers-reduced-transparency:reduce){.site-header{background:white;backdrop-filter:none}}
