@@ -6,7 +6,7 @@
   <meta name="description" content="Кодик 3Д — веб-приложение для учебного 3D-моделирования и подготовки моделей к печати.">
   <title>Кодик 3Д — от первой фигуры до 3D-печати</title>
   <link rel="icon" href="./brand.webp">
-  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./style.css?v=0577e248be">
 </head>
 <body>
   <a class="skip" href="#main">К содержанию</a>
@@ -55,8 +55,9 @@
     </section>
     <section class="wrap overview" aria-label="О приложении">
       <button class="logo-motion" type="button" aria-label="Запустить анимацию логотипа">
-        <img src="./logo-start.webp" width="864" height="480" alt="" draggable="false">
-        <video data-src="./logo-motion.mp4" preload="none" muted playsinline disablepictureinpicture disableremoteplayback
+        <img class="logo-start" src="./logo-start.webp?v=5bba883844" width="640" height="480" alt="" draggable="false">
+        <img class="logo-end" src="./logo-end.webp?v=ca572f5f19" width="640" height="480" alt="" draggable="false">
+        <video data-src="./logo-motion.mp4?v=9b12944ff9" preload="none" muted playsinline disablepictureinpicture disableremoteplayback
           aria-hidden="true" tabindex="-1"></video>
       </button>
       <p class="intro"><span><strong>Кодик 3Д</strong> — веб-приложение для моделирования</span>
@@ -65,47 +66,50 @@
     </section>
     <section class="wrap benefits" aria-label="Преимущества">
       <article>
-        <div class="benefit-art"><img src="./free-access.webp" alt="" width="440" height="440" loading="lazy"></div>
+        <div class="benefit-art"><img src="./free-access.webp?v=006126f4ab" alt="" width="440" height="440" loading="lazy"></div>
         <h2>Бесплатный доступ к тестовой версии</h2>
         <p>Войдите по выданным реквизитам и начните работу в браузере. Установка редактора не требуется.</p>
       </article>
       <article>
-        <div class="benefit-art"><img src="./practice.webp" alt="" width="440" height="440" loading="lazy"></div>
+        <div class="benefit-art"><img src="./practice.webp?v=3a410c85a3" alt="" width="440" height="440" loading="lazy"></div>
         <h2>Учитесь на практике</h2>
         <p>Осваивайте моделирование на собственных проектах. Объединяйте фигуры и проверяйте замысел на рабочей плоскости.</p>
       </article>
       <article>
-        <div class="benefit-art"><img src="./all-ages.webp" alt="" width="440" height="440" loading="lazy"></div>
+        <div class="benefit-art"><img src="./all-ages.webp?v=d3566fe228" alt="" width="440" height="440" loading="lazy"></div>
         <h2>Подходит для всех возрастов</h2>
         <p>Начните с простых фигур и переходите к сложным моделям в своём темпе. Преподаватель может открыть работу ученика и помочь с правками.</p>
       </article>
     </section>
-    <section class="wrap features" aria-labelledby="feature-title">
-      <h2 id="feature-title">Что можно сделать</h2>
-      <article class="feature feature-shape">
-        <div class="feature-copy"><h3>Соберите модель в 3D</h3><p>Разместите фигуры на рабочей плоскости. Объедините их в деталь или вырежьте сквозное отверстие.</p></div>
-        <div class="poster shape"><img src="./details.svg" alt="" width="640" height="420" loading="lazy"></div>
-      </article>
-      <article class="feature feature-sizing">
-        <div class="feature-copy"><h3>Задайте точные размеры</h3><p>Вводите размеры и координаты в миллиметрах. Используйте шаг сетки для размещения и отменяйте изменения во время работы.</p></div>
-        <div class="poster sizing" aria-hidden="true">
-          <div class="sample-dimensions"><strong>Размер детали</strong><dl><div><dt>Ширина</dt><dd>60 мм</dd></div><div><dt>Глубина</dt><dd>20 мм</dd></div><div><dt>Высота</dt><dd>20 мм</dd></div></dl></div>
-        </div>
-      </article>
-      <article class="feature feature-class">
-        <div class="feature-copy"><h3>Ведите проекты класса</h3><p>Создавайте классы, выдавайте ученикам доступ и открывайте их проекты. Ваши правки сохраняются в работе ученика.</p></div>
-        <div class="poster class-preview" aria-hidden="true">
-          <div class="sample-dimensions"><strong>Макетная мастерская</strong><dl><div><dt>Участники</dt><dd>8 / 12</dd></div><div><dt>Проекты</dt><dd>3D-дизайн</dd></div></dl></div>
-        </div>
-      </article>
-      <article class="feature feature-print">
-        <div class="feature-copy"><h3>Подготовьте деталь к печати</h3><p>Выгрузите готовую модель в STL и откройте её в слайсере, чтобы подготовить печать.</p></div>
-        <div class="poster print">
-          <svg viewBox="0 0 480 290" aria-hidden="true"><path d="m66 224 174-76 171 76-172 62Z" fill="#c6b1de" opacity=".37"/><rect x="104" y="35" width="273" height="196" rx="24" fill="#ffffffb0" stroke="#c6aeec" stroke-width="3"/><path d="M130 83h219M240 84v38l-16 15h32l-16-15m-85 71h171" fill="none" stroke="#6944a0" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="m192 163 48-25 49 25-49 25Z" fill="#f5c75f"/><path d="m192 163v17l48 27v-19m49-25v17l-49 27" fill="#c98530"/></svg>
-        </div>
-      </article>
+    <section class="showcase" aria-labelledby="feature-title">
+      <div class="wrap features">
+        <header class="showcase-heading">
+          <h2 id="feature-title">Что можно сделать</h2>
+          <p>В тестовой версии доступны базовое моделирование, личные проекты, управление классами и экспорт STL. Другие возможности появятся на следующих этапах.</p>
+        </header>
+        <article class="feature">
+          <div class="feature-copy"><h3>Создавайте модели в 3D</h3><p>Воплощайте свои идеи с помощью библиотеки объёмных фигур, эскизов и инструментов точного моделирования. Объединяйте детали, создавайте отверстия и конструируйте собственные изделия.</p></div>
+          <div class="poster"><img src="./feature-model.webp?v=db9007e93f" width="780" height="585" alt="" loading="lazy" decoding="async"></div>
+        </article>
+        <article class="feature">
+          <div class="feature-copy"><h3>Редактируйте готовые 3D-модели</h3><p>Загружайте модели из внешних источников, изменяйте их размеры и геометрию. Разрезайте объекты, удаляйте ненужные части и дополняйте модели новыми элементами.</p></div>
+          <div class="poster"><img src="./feature-edit.webp?v=3f885bbe64" width="780" height="585" alt="" loading="lazy" decoding="async"></div>
+        </article>
+        <article class="feature">
+          <div class="feature-copy"><h3>Управляйте проектами и работайте вместе</h3><p>Сохраняйте проекты в личном кабинете, организуйте их в коллекции и возвращайтесь к предыдущим версиям. Предоставляйте другим участникам доступ к просмотру и совместному редактированию моделей.</p></div>
+          <div class="poster"><img src="./feature-share.webp?v=9cf6d2481b" width="780" height="585" alt="" loading="lazy" decoding="async"></div>
+        </article>
+        <article class="feature">
+          <div class="feature-copy"><h3>Создавайте классы и организуйте обучение</h3><p>Управляйте учебными классами, создавайте задания и предоставляйте ученикам доступ. Проверяйте работы, вносите правки и публикуйте проекты в галерее класса.</p></div>
+          <div class="poster"><img src="./feature-classes.webp?v=8ff3c36219" width="780" height="585" alt="" loading="lazy" decoding="async"></div>
+        </article>
+        <article class="feature">
+          <div class="feature-copy"><h3>Подготавливайте модели к 3D-печати</h3><p>Проверяйте геометрию, размеры и толщину стенок изделий. Подготавливайте одноцветные и многоцветные модели, экспортируя их в форматы STL и 3MF для дальнейшей печати.</p></div>
+          <div class="poster"><img src="./feature-print.webp?v=5a77e4de46" width="780" height="585" alt="" loading="lazy" decoding="async"></div>
+        </article>
+      </div>
     </section>
-    <script src="./logo-motion.js" defer></script>
+    <script src="./logo-motion.js?v=a10243fde8" defer></script>
   </main>
 </body>
 </html>
