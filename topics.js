@@ -10,7 +10,11 @@ function replicas() {
   return articles.map(article => {
     const copy = article.cloneNode(true);
     copy.setAttribute("aria-hidden", "true");
-    copy.firstElementChild.tabIndex = -1;
+    const button = copy.firstElementChild;
+    const card = document.createElement("span");
+    card.className = button.className;
+    card.append(...button.childNodes);
+    button.replaceWith(card);
     return copy;
   });
 }
@@ -40,14 +44,16 @@ controls.hidden = false;
 scroller.dataset.ready = "";
 
 let expanded;
+let pointerType;
 function closeDescription() {
   expanded?.setAttribute("aria-expanded", "false");
   expanded = undefined;
 }
 
+track.addEventListener("pointerdown", event => { pointerType = event.pointerType; });
 track.addEventListener("click", event => {
   const card = event.target.closest(".topic-card");
-  if (!card || (event.detail !== 0 && event.pointerType === "mouse")) return;
+  if (!card || (event.detail !== 0 && (event.pointerType || pointerType) === "mouse")) return;
   const wasOpen = card === expanded;
   closeDescription();
   if (wasOpen) return;
@@ -56,7 +62,7 @@ track.addEventListener("click", event => {
 });
 document.addEventListener("click", event => { if (!track.contains(event.target)) closeDescription(); });
 track.addEventListener("keydown", event => { if (event.key === "Escape") closeDescription(); });
-track.addEventListener("focusout", () => { if (expanded?.matches(":focus-visible")) closeDescription(); });
+track.addEventListener("focusout", event => { if (expanded === event.target) closeDescription(); });
 
 let paused = false;
 let visible = false;
