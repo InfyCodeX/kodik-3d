@@ -1,8 +1,6 @@
 const topics = document.querySelector(".topics");
 const scroller = topics.querySelector(".topics-scroll");
 const track = topics.querySelector(".topics-track");
-const controls = topics.querySelector(".topics-controls");
-const toggle = controls.querySelector(".topics-toggle");
 const articles = [...track.children];
 const motion = matchMedia("(prefers-reduced-motion: reduce)");
 
@@ -32,16 +30,35 @@ articles.forEach((article, index) => {
 });
 
 let cycleWidth = 0;
+let aperture = 0;
+let cardPositions = [];
+function applyPerspective() {
+  const center = scroller.scrollLeft + aperture / 2;
+  for (const { card, midpoint } of cardPositions) {
+    const offset = (midpoint - center) / (aperture / 2);
+    if (Math.abs(offset) > 1.65) continue;
+    const edge = Math.min(1, Math.abs(offset));
+    card.style.setProperty("--depth-scale", String(1 - edge * edge * 0.19));
+    card.style.setProperty("--depth-turn", (Math.sign(offset) * edge * edge * -24) + "deg");
+    card.style.setProperty("--depth-drop", (edge * edge * 17) + "px");
+  }
+}
 const measure = () => {
   const width = after[0].offsetLeft - articles[0].offsetLeft;
-  if (width === cycleWidth) return;
-  const fraction = cycleWidth ? (scroller.scrollLeft - cycleWidth) / cycleWidth : 0;
-  cycleWidth = width;
-  scroller.scrollLeft = cycleWidth * (1 + fraction);
+  aperture = scroller.clientWidth;
+  if (width !== cycleWidth) {
+    const fraction = cycleWidth ? (scroller.scrollLeft - cycleWidth) / cycleWidth : 0;
+    cycleWidth = width;
+    scroller.scrollLeft = cycleWidth * (1 + fraction);
+  }
+  cardPositions = [...track.children].map(card => ({ card, midpoint: card.offsetLeft + card.offsetWidth / 2 }));
+  applyPerspective();
 };
 measure();
-new ResizeObserver(measure).observe(track);
-controls.hidden = false;
+const observer = new ResizeObserver(measure);
+observer.observe(track);
+observer.observe(scroller);
+scroller.addEventListener("scroll", applyPerspective, { passive: true });
 scroller.dataset.ready = "";
 
 let expanded;
@@ -65,19 +82,12 @@ document.addEventListener("click", event => { if (!track.contains(event.target))
 track.addEventListener("keydown", event => { if (event.key === "Escape") closeDescription(); });
 track.addEventListener("focusout", event => { if (expanded === event.target) closeDescription(); });
 
-let paused = false;
 let visible = false;
 let hoveredCard;
 let manualUntil = 0;
 let request = 0;
 let lastTick = 0;
 let remainder = 0;
-
-function updateMotionButton() {
-  toggle.hidden = motion.matches;
-  toggle.setAttribute("aria-pressed", String(paused));
-  toggle.firstElementChild.textContent = paused ? "▶" : "❚❚";
-}
 
 function wrap() {
   if (scroller.scrollLeft >= cycleWidth * 2) scroller.scrollLeft -= cycleWidth;
@@ -99,7 +109,7 @@ function tick(now) {
 }
 
 function updateAnimation() {
-  if (visible && !paused && !motion.matches) {
+  if (visible && !motion.matches) {
     if (!request) request = requestAnimationFrame(tick);
   } else {
     cancelAnimationFrame(request);
@@ -118,14 +128,5 @@ scroller.addEventListener("pointerdown", () => { manualUntil = performance.now()
 scroller.addEventListener("pointerup", () => { manualUntil = performance.now() + 750; });
 scroller.addEventListener("wheel", () => { manualUntil = performance.now() + 750; }, { passive: true });
 
-controls.querySelectorAll("[data-step]").forEach(button => button.addEventListener("click", () => {
-  closeDescription();
-  wrap();
-  manualUntil = performance.now() + 750;
-  const step = articles[1].offsetLeft - articles[0].offsetLeft;
-  scroller.scrollBy({ left: Number(button.dataset.step) * step, behavior: motion.matches ? "instant" : "smooth" });
-}));
-toggle.addEventListener("click", () => { paused = !paused; updateMotionButton(); updateAnimation(); });
-motion.addEventListener("change", () => { updateMotionButton(); updateAnimation(); });
+motion.addEventListener("change", updateAnimation);
 new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; updateAnimation(); }).observe(scroller);
-updateMotionButton();
