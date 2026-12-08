@@ -42,7 +42,7 @@ background:radial-gradient(ellipse at 45% 20%,#e3d4ed 0,#c7afd8 42%,#9f83b6 100%
 box-shadow:inset 0 1px 0 #ffffff51,inset 0 -18px 100px #35184725}
 .hero-media::before{content:"";position:absolute;inset:0;z-index:-1;background:repeating-linear-gradient(0deg,#fff0 0 47px,#ffffff40 48px 49px),repeating-linear-gradient(90deg,#fff0 0 74px,#ffffff36 75px 76px);mask-image:linear-gradient(170deg,transparent 3%,#000 60%);transform:perspective(730px) rotateX(35deg) scale(1.25);transform-origin:center bottom;opacity:.61}
 .hero-media::after{content:"";position:absolute;inset:-9% -12% -25%;pointer-events:none;z-index:-1;background:radial-gradient(ellipse at 18% 28%,#fff6 0,transparent 26%),radial-gradient(ellipse at 86% 85%,#f0b84088 0,transparent 23%);mix-blend-mode:screen}
-.headline-wrap{position:absolute;inset:clamp(17px,2.4vw,36px) 14px auto;display:grid;justify-items:center;pointer-events:none}
+.headline-wrap{display:grid;justify-items:center;padding:clamp(17px,2.4vw,36px) 14px 0;margin-bottom:clamp(16px,2.1vw,30px)}
 h1{max-width:31ch;padding:.35em .62em .43em;text-align:center;text-wrap:balance;font-size:clamp(1.65rem,3.65vw,3.75rem);line-height:1.12;letter-spacing:-.048em;font-weight:740;color:#261836;background:#f6edfc;border:1px solid #ffffffc9;border-radius:clamp(18px,4vw,39px);box-shadow:inset 0 1px 0 #fff,0 16px 36px #48227632}
 .hero-video{display:block;width:100%;height:100%;object-fit:cover}
 .hero-video[hidden],.hero-fallback{display:none}
@@ -54,7 +54,7 @@ h1{max-width:31ch;padding:.35em .62em .43em;text-align:center;text-wrap:balance;
 .scene-top{animation:hover-cap 4.2s ease-in-out;transform-box:fill-box;transform-origin:center}
 @keyframes hover-piece{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
 @keyframes hover-cap{0%,100%{transform:translateY(0)}50%{transform:translateY(-21px)}}
-.topics{padding:clamp(106px,9vw,145px) 0 15px}
+.topics{padding-bottom:15px}
 .topics-scroll{overflow:auto hidden;scrollbar-width:thin;padding-block:6px;max-width:1750px;margin-inline:auto}
 .topics-scroll[data-ready]{scrollbar-width:none;mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}
 .topics-track{display:flex;width:max-content;list-style:none;padding:0 10px;margin:0;gap:14px}

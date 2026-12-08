@@ -26,6 +26,7 @@ articles.forEach((article, index) => {
   article.querySelector(".topic-description").id = "topic-description-" + index;
   const card = article.firstElementChild;
   card.setAttribute("aria-controls", "topic-description-" + index);
+  card.setAttribute("aria-describedby", "topic-description-" + index);
   card.setAttribute("aria-labelledby", "topic-title-" + index);
   article.querySelector("strong").id = "topic-title-" + index;
 });
