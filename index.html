@@ -6,7 +6,7 @@
   <meta name="description" content="Кодик 3Д — веб-приложение для учебного 3D-моделирования и подготовки моделей к печати.">
   <title>Кодик 3Д — от первой фигуры до 3D-печати</title>
   <link rel="icon" href="./brand.webp">
-  <link rel="stylesheet" href="./style.css?v=383cf514d5">
+  <link rel="stylesheet" href="./style.css?v=45c1509546">
 </head>
 <body>
   <a class="skip" href="#main">К содержанию</a>
@@ -21,44 +21,66 @@
   </header>
   <main id="main">
     <section class="hero" aria-labelledby="headline">
-      <div class="hero-media"><div class="scene">
-  <svg class="hero-art" viewBox="0 0 840 340" role="img" aria-labelledby="hero-art-title">
-    <title id="hero-art-title">Сборка объёмной детали из геометрических фигур</title>
-    <defs>
-      <linearGradient id="surface" x2="0" y2="1" gradientUnits="objectBoundingBox">
-        <stop stop-color="#fbf9fd"/><stop offset="1" stop-color="#d8c0ef"/>
-      </linearGradient>
-      <linearGradient id="side" x2="1" y2="1" gradientUnits="objectBoundingBox">
-        <stop stop-color="#a67be0"/><stop offset="1" stop-color="#7643be"/>
-      </linearGradient>
-    </defs>
-    <path class="scene-floor" d="m164 208 245-111 267 111-246 111Zm70-32 264 112m-218-132 267 111m-220-132 267 111m-219-131 267 111M224 234l246-111M278 257l246-111M333 280l246-111M389 304l246-111" fill="none" stroke="#9d7abf" />
-    <ellipse cx="420" cy="241" rx="100" ry="23" fill="#522f84" opacity=".14"/>
-    <g class="scene-body">
-      <path d="m282 172 138-59 138 59v46l-138 59-138-59z" fill="#8b54c9"/>
-      <path d="m420 230 138-58v46l-138 59Z" fill="url(#side)"/>
-      <path d="m282 172 138-59 138 59-138 58Z" fill="url(#surface)" stroke="#a887d0" stroke-width="1.5"/>
-      <path d="m354 167 66-28 65 28-65 28Z" fill="#7441b8"/>
-      <path d="m369 173 51-22 51 22-51 22Z" fill="#4f2a84"/>
-    </g>
-    <path d="M420 83v52" stroke="#7355a0" stroke-width="2" stroke-dasharray="5 6" opacity=".65"/>
-    <g class="scene-top">
-      <path d="m354 73 66-28 66 28v25l-66 28-66-28Z" fill="#d39a36"/>
-      <path d="m354 73 66-28 66 28-66 28Z" fill="#f0b840" stroke="#f6d98f" stroke-width="2" />
-      <path d="m420 101 66-28v25l-66 28Z" fill="#edb750"/>
-    </g>
-    <path d="M220 120h30m-15-15v30m369 80h22m-11-11v22" stroke="#a87ccc" stroke-width="2" stroke-linecap="round" opacity=".68"/>
-  </svg>
-</div>
-</div>
+      <div class="hero-media">
+        <section class="topics" aria-label="Тематики проектов">
+          <div class="topics-scroll" id="project-topics">
+            <ul class="topics-track">
+              <li><button class="topic-card" type="button" aria-expanded="false">
+                <span class="topic-preview"><span class="topic-description">Превращайте цифровые модели в реальные изделия. Подготавливайте одноцветные и многоцветные детали для изготовления на 3D-принтере.</span></span>
+                <strong>3D-печать</strong>
+              </button></li>
+              <li><button class="topic-card" type="button" aria-expanded="false">
+                <span class="topic-preview"><span class="topic-description">Проектируйте здания, сооружения, интерьеры и целые городские пространства. Воплощайте архитектурные идеи в объёмных макетах.</span></span>
+                <strong>Архитектура и строительство</strong>
+              </button></li>
+              <li><button class="topic-card" type="button" aria-expanded="false">
+                <span class="topic-preview"><span class="topic-description">Создавайте оригинальных персонажей, декоративные композиции, объёмные иллюстрации и художественные объекты.</span></span>
+                <strong>Искусство и 3D-дизайн</strong>
+              </button></li>
+              <li><button class="topic-card" type="button" aria-expanded="false">
+                <span class="topic-preview"><span class="topic-description">Конструируйте механизмы, корпуса роботов, технические детали и сборочные конструкции. Продумывайте размеры и взаимное расположение компонентов.</span></span>
+                <strong>Инженерия и робототехника</strong>
+              </button></li>
+              <li><button class="topic-card" type="button" aria-expanded="false">
+                <span class="topic-preview"><span class="topic-description">Разрабатывайте прототипы новых изделий, предметы повседневного использования и функциональные аксессуары. Экспериментируйте с их формой и конструкцией.</span></span>
+                <strong>Промышленный дизайн</strong>
+              </button></li>
+              <li><button class="topic-card" type="button" aria-expanded="false">
+                <span class="topic-preview"><span class="topic-description">Исследуйте пространственные фигуры, симметрию, пропорции и геометрические закономерности с помощью объёмных моделей.</span></span>
+                <strong>Математика и геометрия</strong>
+              </button></li>
+              <li><button class="topic-card" type="button" aria-expanded="false">
+                <span class="topic-preview"><span class="topic-description">Создавайте наглядные модели природных объектов, научных явлений, анатомических структур и космических систем.</span></span>
+                <strong>Наука и исследования</strong>
+              </button></li>
+              <li><button class="topic-card" type="button" aria-expanded="false">
+                <span class="topic-preview"><span class="topic-description">Моделируйте игровые объекты, элементы окружения и виртуальные пространства. Используйте созданные модели в собственных цифровых проектах.</span></span>
+                <strong>Игры и виртуальные миры</strong>
+              </button></li>
+              <li><button class="topic-card" type="button" aria-expanded="false">
+                <span class="topic-preview"><span class="topic-description">Оживляйте свои 3D-модели с помощью физических симуляций. Экспериментируйте с движением, гравитацией, столкновениями, свойствами материалов и работающими механизмами.</span></span>
+                <strong>Физика и симуляции</strong>
+              </button></li>
+            </ul>
+          </div>
+          <div class="topics-controls" hidden>
+            <button type="button" data-step="-1" aria-controls="project-topics" aria-label="Предыдущая карточка"><span aria-hidden="true">‹</span></button>
+            <button type="button" class="topics-toggle" aria-controls="project-topics" aria-label="Пауза автопрокрутки" aria-pressed="false"><span aria-hidden="true">❚❚</span></button>
+            <button type="button" data-step="1" aria-controls="project-topics" aria-label="Следующая карточка"><span aria-hidden="true">›</span></button>
+          </div>
+        </section>
+      </div>
       <div class="headline-wrap"><h1 id="headline">От первой фигуры до 3D-печати</h1></div>
     </section>
+
     <section class="wrap overview" aria-label="О приложении">
       <button class="logo-motion" type="button" aria-label="Запустить анимацию логотипа">
-        <img class="logo-start" src="./logo-start.webp?v=5bba883844" width="640" height="480" alt="" draggable="false">
-        <img class="logo-end" src="./logo-end.webp?v=ca572f5f19" width="640" height="480" alt="" draggable="false">
-        <video data-src="./logo-motion.mp4?v=9b12944ff9" preload="none" muted playsinline disablepictureinpicture disableremoteplayback
-          aria-hidden="true" tabindex="-1"></video>
+        <span class="logo-viewport">
+          <img class="logo-start" src="./logo-start.webp?v=9ee70b4dd9" width="640" height="480" alt="" draggable="false">
+          <img class="logo-end" src="./logo-end.webp?v=035ad5a617" width="640" height="480" alt="" draggable="false">
+          <video data-src="./logo-motion.mp4?v=257e49d962" preload="none" muted playsinline disablepictureinpicture disableremoteplayback
+            aria-hidden="true" tabindex="-1"></video>
+        </span>
       </button>
       <p class="intro"><span><strong>Кодик 3Д</strong> — веб-приложение для моделирования</span>
         <span>и подготовки деталей к печати.</span></p>
@@ -110,6 +132,7 @@
       </div>
     </section>
     <script src="./logo-motion.js?v=a10243fde8" defer></script>
+    <script src="./topics.js?v=2cc1e2da09" defer></script>
   </main>
 </body>
 </html>
