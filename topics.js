@@ -35,12 +35,23 @@ let cardPositions = [];
 function applyPerspective() {
   const center = scroller.scrollLeft + aperture / 2;
   for (const { card, midpoint } of cardPositions) {
-    const offset = (midpoint - center) / (aperture / 2);
-    if (Math.abs(offset) > 1.65) continue;
-    const edge = Math.min(1, Math.abs(offset));
-    card.style.setProperty("--depth-scale", String(1 - edge * edge * 0.19));
-    card.style.setProperty("--depth-turn", (Math.sign(offset) * edge * edge * -24) + "deg");
-    card.style.setProperty("--depth-drop", (edge * edge * 17) + "px");
+    // The projected arc compresses the gaps and the cards together.
+    const distance = midpoint - center;
+    const radius = Math.max(300, aperture * .49);
+    const angle = distance / radius;
+    const hidden = Math.abs(angle) > 1.54;
+    card.style.opacity = hidden ? "0" : String(Math.min(1, (1.54 - Math.abs(angle)) * 6));
+    card.firstElementChild.style.pointerEvents = hidden ? "none" : "";
+    if (hidden) continue;
+    const depth = 1 - Math.cos(angle);
+    const x = radius * Math.sin(angle);
+    const margin = Math.min(120, aperture / 2);
+    const limit = aperture / 2 - margin;
+    card.style.setProperty("--arc", (x - distance) + "px");
+    card.style.setProperty("--inset", (Math.max(-limit, Math.min(limit, x)) - x) + "px");
+    card.style.setProperty("--depth-scale", String(1 - depth * .21));
+    card.style.setProperty("--depth-turn", (-angle * 57.296) + "deg");
+    card.style.zIndex = String(Math.round(100 - depth * 99));
   }
 }
 const measure = () => {
@@ -61,6 +72,12 @@ observer.observe(scroller);
 scroller.addEventListener("scroll", applyPerspective, { passive: true });
 scroller.dataset.ready = "";
 
+track.addEventListener("focusin", event => {
+  if (!event.target.matches(":focus-visible")) return;
+  const item = event.target.closest("li");
+  scroller.scrollLeft = item.offsetLeft + item.offsetWidth / 2 - aperture / 2;
+  applyPerspective();
+});
 let expanded;
 let pointerType;
 function closeDescription() {
@@ -118,12 +135,17 @@ function updateAnimation() {
   }
 }
 
-track.addEventListener("pointerover", event => {
-  if (event.pointerType === "mouse") hoveredCard = event.target.closest(".topic-card");
-});
-track.addEventListener("pointerout", event => {
-  if (event.pointerType === "mouse") hoveredCard = event.relatedTarget?.closest?.(".topic-card");
-});
+for (const item of track.children) {
+  item.addEventListener("pointerenter", event => {
+    if (event.pointerType !== "mouse") return;
+    hoveredCard = item;
+    item.dataset.active = "";
+  });
+  item.addEventListener("pointerleave", () => {
+    delete item.dataset.active;
+    if (hoveredCard === item) hoveredCard = undefined;
+  });
+}
 scroller.addEventListener("pointerdown", () => { manualUntil = performance.now() + 1300; });
 scroller.addEventListener("pointerup", () => { manualUntil = performance.now() + 750; });
 scroller.addEventListener("wheel", () => { manualUntil = performance.now() + 750; }, { passive: true });
